@@ -224,8 +224,14 @@ cc_library_shared {
     shared_libs: [
         "libcodec2_vndk",
     ],
+    include_dirs: [
+        "frameworks/av/media/codec2/core/include",
+        "hardware/libhardware/include",
+    ],
     srcs: [
+        "libcodec2/C2Buffer.cpp",
         "libcodec2/C2Fence.cpp",
+        "libcodec2/C2PlatformStorePluginLoader.cpp",
     ],
     vendor: true,
 }
