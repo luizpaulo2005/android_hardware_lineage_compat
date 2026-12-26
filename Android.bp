@@ -229,10 +229,17 @@ cc_library_shared {
         "hardware/libhardware/include",
     ],
     srcs: [
-        "libcodec2/C2Buffer.cpp",
         "libcodec2/C2Fence.cpp",
-        "libcodec2/C2PlatformStorePluginLoader.cpp",
     ],
+    // The legacy symbol names use the 64-bit mangling of uint64_t
+    arch: {
+        arm64: {
+            srcs: [
+                "libcodec2/C2Buffer.cpp",
+                "libcodec2/C2PlatformStorePluginLoader.cpp",
+            ],
+        },
+    },
     vendor: true,
 }
 
